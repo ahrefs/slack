@@ -23,7 +23,7 @@ let validate_signature ?(version = "v0") ?signing_key ~headers body =
     if String.equal expected_signature signature then Ok () else Error "signatures don't match"
 
 (** [ process_slack_notification ] is a general handling function for Slack event callback
-    notification where it validates the signature of incoming hooks and then pass it to your
+    notification where it validates the signature of incoming hooks and then passes it to your
     [ notification_handler ] to process the actual notification.  It also has handlings for
     the URL verification challenge so to support that, you need to make sure your handler
     returns a [string Lwt.t] (and you always should return [200s] code otherwise,

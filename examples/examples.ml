@@ -58,11 +58,11 @@ let usergroup =
   Arg.(value & opt string "" & info [ "ug"; "usergroup" ] ~docv:"USERGROUP" ~doc)
 
 let icon_url =
-  let doc = "icon url to display for sender (supersede by icon_emoji)" in
+  let doc = "icon url to display for sender (superseded by icon_emoji)" in
   Arg.(value & opt string "" & info [ "iu"; "icon_url" ] ~docv:"ICON_URL" ~doc)
 
 let icon_emoji =
-  let doc = "icon emjoi to display for sender (supersede icon_url)" in
+  let doc = "icon emoji to display for sender (supersedes icon_url)" in
   Arg.(value & opt string "" & info [ "ie"; "icon-emoji" ] ~docv:"ICON_EMOJI" ~doc)
 
 let include_disabled =

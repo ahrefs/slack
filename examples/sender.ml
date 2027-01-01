@@ -85,7 +85,7 @@ let join_conversation channel =
     let channel : Slack_t.conversations_join_req = { channel } in
     match%lwt Api_remote.join_conversation ~ctx ~channel with
     | Ok conversation ->
-      printf "conversation joined sent successfully\n%s\n%!" (Slack_j.string_of_conversations_join_res conversation);
+      printf "conversation joined successfully\n%s\n%!" (Slack_j.string_of_conversations_join_res conversation);
       Lwt.return_unit
     | Error e ->
       printf "failed join channel %s:\n %s\n%!" channel.channel (Slack_j.string_of_slack_api_error e);
@@ -100,7 +100,7 @@ let update_usergroup_users usergroup user_id_list =
     let usergroup : Slack_t.update_usergroups_users_req = { usergroup; users; include_count = None; team_id = None } in
     match%lwt Api_remote.update_usergroup_users ~ctx ~usergroup with
     | Ok usergroup ->
-      printf "conversation joined sent successfully\n%s\n%!" (Slack_j.string_of_update_usergroups_users_res usergroup);
+      printf "usergroup updated successfully\n%s\n%!" (Slack_j.string_of_update_usergroups_users_res usergroup);
       Lwt.return_unit
     | Error e ->
       printf "failed to update usergroup %s:\n %s\n%!" usergroup.usergroup (Slack_j.string_of_slack_api_error e);
