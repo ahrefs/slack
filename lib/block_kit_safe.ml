@@ -140,7 +140,7 @@ let make_plain_text_input ?action_id ?initial_value ?multiline ?min_length ?max_
 
 let make_button ~(text : plain_text) ?action_id ?url ?value ?style ?confirm ?accessibility_label () =
   if String.length text.text > 75 then
-    raise (Invalid_argument (Printf.sprintf "text limit 150char exceeded: %s" text.text));
+    raise (Invalid_argument (Printf.sprintf "text limit 75char exceeded: %s" text.text));
   Block_kit_j.(
     Button (make_button ~text:(Plain_text text) ?action_id ?url ?value ?style ?confirm ?accessibility_label ())
   )
